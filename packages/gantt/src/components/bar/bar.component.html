@@ -1,11 +1,11 @@
 <div class="gantt-bar-layer">
   <div class="drag-handles">
-    @if (item.draggable && ganttUpper.draggable) {
+    @if (item().draggable && ganttUpper.draggable()) {
       <span class="handle" #handle></span>
       <span class="handle" #handle></span>
     }
   </div>
-  @if (item.linkable && ganttUpper.linkable) {
+  @if (item().linkable && ganttUpper.linkable()) {
     <div class="link-handles">
       <span class="handle"><span class="point"></span></span>
       <span class="handle"> <span class="point"></span></span>
@@ -17,6 +17,8 @@
   <span style="color: #fff">&nbsp;&nbsp;{{ item.origin.title }}</span>
   @if (item.progress >= 0) {
     <div class="gantt-bar-content-progress" [style.width.%]="item.progress * 100"></div>
+  @if (item().progress >= 0) {
+    <div class="gantt-bar-content-progress" [style.width.%]="item().progress * 100"></div>
   }
-  <ng-template [ngTemplateOutlet]="template" [ngTemplateOutletContext]="{ item: item.origin, refs: item.refs }"> </ng-template>
+  <ng-template [ngTemplateOutlet]="template()" [ngTemplateOutletContext]="{ item: item().origin, refs: item().refs }"> </ng-template>
 </div>
